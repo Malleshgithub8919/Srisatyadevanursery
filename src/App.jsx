@@ -20,7 +20,7 @@ function ScrollToTop() {
 }
 function OrderPage() {
   return <>
-    <section className="page-hero page-hero-order" style={{ backgroundImage: `url(${assetUrl('/images/aerial-nursery-plant-rows.png')})` }}>
+    <section className="page-hero page-hero-order" style={{ backgroundImage: `url(${assetUrl('/images/aerial-nursery-plant-rows.webp')})` }}>
       <div className="container">
         <span className="eyebrow">LET'S MAKE A PLANT LIST</span>
         <h1>Your green journey<br/><em>starts here.</em></h1>
@@ -34,7 +34,7 @@ function OrderPage() {
           <h2>Tell us what you <em>need.</em></h2>
           <p>From a few plants for home to a larger planting plan, list your requirements below.</p>
           <div className="order-aside-photo">
-            <img src={assetUrl("/images/nursery-display.png")} alt="Green potted plants at Sri Satyadeva Nursery" loading="lazy"/>
+            <img src={assetUrl("/images/nursery-display.webp")} alt="Green potted plants at Sri Satyadeva Nursery" loading="lazy" decoding="async"/>
           </div>
           <div className="order-aside-note"><span>01</span><p><strong>Share your details</strong><br/>Add your contact and delivery information.</p></div>
           <div className="order-aside-note"><span>02</span><p><strong>List your plants</strong><br/>Choose categories, plant names and quantities.</p></div>

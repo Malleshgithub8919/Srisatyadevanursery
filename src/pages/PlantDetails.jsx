@@ -29,7 +29,7 @@ export default function PlantDetails() {
               alt={plant.name}
               onError={(e) => {
                 e.currentTarget.onerror = null
-                e.currentTarget.src = assetUrl('/images/indoor-foliage.png')
+                e.currentTarget.src = assetUrl('/images/indoor-foliage.webp')
               }}
             />
             <span>{plant.category}</span>

@@ -9,10 +9,10 @@ export default function PlantCard({ plant }) {
         <img
           src={plant.image}
           alt={plant.name}
-          loading="lazy"
+          loading="lazy" decoding="async"
           onError={(e) => {
             e.currentTarget.onerror = null
-            e.currentTarget.src = assetUrl('/images/indoor-foliage.png')
+            e.currentTarget.src = assetUrl('/images/indoor-foliage.webp')
           }}
         />
         <span className="plant-tag">{plant.category}</span>

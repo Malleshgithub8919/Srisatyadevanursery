@@ -12,7 +12,7 @@ const services = [
 ]
 export default function Services() {
   return <>
-    <section className="page-hero page-hero-services" style={{ backgroundImage: `url(${assetUrl('/images/nursery-floral-display.png')})` }}>
+    <section className="page-hero page-hero-services" style={{ backgroundImage: `url(${assetUrl('/images/nursery-floral-display.webp')})` }}>
       <div className="container">
         <span className="eyebrow">GROWING SUPPORT</span>
         <h1>Ideas for every <em>green space.</em></h1>

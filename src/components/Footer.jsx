@@ -1,8 +1,8 @@
-import { assetUrl } from '../utils/assets.js'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Globe2, Instagram, Facebook, Youtube, ArrowUpRight } from 'lucide-react'
 import { business, getWhatsAppUrl } from '../config/business'
 import WhatsAppIcon from './WhatsAppIcon.jsx'
+import Brand from './Brand.jsx'
 
 export default function Footer() {
   const whatsappUrl = getWhatsAppUrl(`Hello ${business.name}, I would like to enquire about your plants.`)
@@ -10,10 +10,7 @@ export default function Footer() {
   return <footer className="site-footer">
     <div className="container footer-main">
       <div className="footer-brand">
-        <Link to="/" className="brand brand-light" aria-label={business.name}>
-          <img className="brand-logo" src={assetUrl("/images/nursery-logo-new.jpeg")} alt="" />
-          <span className="brand-copy"><strong>{business.name}</strong><small>{business.nativeName}</small></span>
-        </Link>
+        <Brand light />
         <p className="footer-tagline">{business.tagline}</p>
         <div className="footer-socials">
           {business.socialLinks.instagram && <a href={business.socialLinks.instagram} aria-label="Instagram"><Instagram size={18}/></a>}
@@ -21,8 +18,16 @@ export default function Footer() {
           {business.socialLinks.youtube && <a href={business.socialLinks.youtube} aria-label="YouTube"><Youtube size={18}/></a>}
         </div>
       </div>
-      <div className="footer-column"><h4>Explore</h4><Link to="/plants">Plant Collection</Link><Link to="/services">Nursery Services</Link><Link to="/gallery">Gallery</Link><Link to="/about">About Us</Link></div>
-      <div className="footer-column"><h4>Customer Care</h4><Link to="/order">Order Enquiry</Link><Link to="/contact">Contact Us</Link><a href="#faq">FAQs</a></div>
+      <div className="footer-column">
+        <h4>Explore</h4>
+        <Link to="/">Home</Link>
+        <Link to="/about">About Us</Link>
+        <Link to="/plants">Plants</Link>
+        <Link to="/services">Services</Link>
+        <Link to="/gallery">Gallery</Link>
+        <Link to="/contact">Contact</Link>
+        <Link to="/order">Order Plants</Link>
+      </div>
       <div className="footer-contact footer-column">
         <h4>Our Contact</h4>
         <p><MapPin size={17}/><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.address)}`} target="_blank" rel="noreferrer">{business.address}</a></p>

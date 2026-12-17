@@ -23,7 +23,7 @@ export default function Plants() {
   }
   const filtered = useMemo(() => plants.filter(p => (category === 'All plants' || p.category === category) && `${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query.toLowerCase())), [category, query])
   return <>
-    <section className="page-hero page-hero-plants" style={{ backgroundImage: `url(${assetUrl('/images/colorful-shrubs.png')})` }}>
+    <section className="page-hero page-hero-plants" style={{ backgroundImage: `url(${assetUrl('/images/colorful-shrubs.webp')})` }}>
       <div className="container">
         <span className="eyebrow">THE PLANT COLLECTION</span>
         <h1>Find a little <em>green.</em></h1>

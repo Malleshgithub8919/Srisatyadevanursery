@@ -8,10 +8,10 @@ export default function PlantCategoryCard({ category, index = 0, selected = fals
       <img
         src={category.image}
         alt={category.name}
-        loading="lazy"
+        loading="lazy" decoding="async"
         onError={(e) => {
           e.currentTarget.onerror = null
-          e.currentTarget.src = assetUrl('/images/nursery-landscape.png')
+          e.currentTarget.src = assetUrl('/images/nursery-landscape.webp')
         }}
       />
       <span className="category-number">{String(index + 1).padStart(2, '0')}</span>
