@@ -1,7 +1,6 @@
 import { assetUrl } from './utils/assets.js'
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { ArrowUp } from 'lucide-react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
@@ -58,5 +57,5 @@ export default function App() {
     return () => observer.disconnect()
   }, [pathname])
 
-  return <><ScrollToTop/><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/plants" element={<Plants/>}/><Route path="/plants/:id" element={<PlantDetails/>}/><Route path="/services" element={<Services/>}/><Route path="/about" element={<About/>}/><Route path="/gallery" element={<Gallery/>}/><Route path="/contact" element={<Contact/>}/><Route path="/order" element={<OrderPage/>}/><Route path="*" element={<Home/>}/></Routes></main><Footer/><WhatsAppButton/><button className="back-to-top" aria-label="Back to top" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}><ArrowUp size={17}/></button></>
+  return <><ScrollToTop/><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/plants" element={<Plants/>}/><Route path="/plants/:id" element={<PlantDetails/>}/><Route path="/services" element={<Services/>}/><Route path="/about" element={<About/>}/><Route path="/gallery" element={<Gallery/>}/><Route path="/contact" element={<Contact/>}/><Route path="/order" element={<OrderPage/>}/><Route path="*" element={<Home/>}/></Routes></main><Footer/><WhatsAppButton/></>
 }

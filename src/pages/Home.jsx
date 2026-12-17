@@ -1,9 +1,9 @@
 import { assetUrl } from '../utils/assets.js'
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Check, ChevronLeft, ChevronRight, Sprout, Truck, HeartHandshake, Leaf, MoveUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Sprout, Truck, HeartHandshake, Leaf } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { plants } from '../data/plants'
-import { business, getWhatsAppUrl } from '../config/business'
+import { business } from '../config/business'
 import PlantCard from '../components/PlantCard'
 import '../styles/home-gallery.css'
 
@@ -25,36 +25,25 @@ const heroSlides = [
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
-  const [isHeroPaused, setIsHeroPaused] = useState(false)
-  const whatsappUrl = getWhatsAppUrl(`Hello ${business.name}, I would like to enquire about your plants.`)
 
   useEffect(() => {
-    if (isHeroPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const timer = window.setInterval(() => {
       setActiveSlide(current => (current + 1) % heroSlides.length)
-    }, 6500)
+    }, 5000)
     return () => window.clearInterval(timer)
-  }, [isHeroPaused])
+  }, [])
 
   const showPreviousSlide = () => setActiveSlide(current => (current - 1 + heroSlides.length) % heroSlides.length)
   const showNextSlide = () => setActiveSlide(current => (current + 1) % heroSlides.length)
 
   return <>
-    <section className="hero" aria-label="Sri Satyadeva Nursery photo slideshow" onMouseEnter={() => setIsHeroPaused(true)} onMouseLeave={() => setIsHeroPaused(false)} onFocusCapture={() => setIsHeroPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsHeroPaused(false) }}>
+    <section className="hero" aria-label="Sri Satyadeva Nursery photo slideshow">
       <div className="hero-slides" aria-hidden="true">{heroSlides.map((slide, index) => <img className={`hero-slide${index === activeSlide ? ' is-active' : ''}`} key={slide.src} src={slide.src} alt="" loading={index === 0 ? 'eager' : 'lazy'}/>)}</div>
       <div className="hero-shade"></div>
-      <div className="container hero-content">
-        <div className="hero-kicker"><span></span> {business.type} · 150-acre nursery</div>
-        <h1>Grow your green<br/><em>world.</em></h1>
-        <p>Explore quality flowering, fruit, ornamental, avenue, indoor and outdoor plants for homes, gardens, landscaping projects, commercial spaces and wholesale. Visit our 150-acre nursery in Kadiyam to discuss your requirements.</p>
-        <div className="hero-actions"><Link className="button button-cream" to="/plants">Explore plants <ArrowUpRight size={18}/></Link><Link className="button button-glass" to="/order">Enquire about bulk orders</Link>{whatsappUrl && <a className="button button-glass" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Message us on WhatsApp</a>}</div>
-        <div className="hero-note"><span className="hero-note-icon"><Leaf size={18}/></span><span><strong>{business.rating} ★ · {business.reviewCount} Google reviews</strong><small>{business.proprietor}</small></span></div>
-      </div>
-      <a href="#categories" className="hero-scroll"><span>Scroll to explore</span><ArrowDown size={16}/></a>
       <div className="hero-controls" aria-label="Slideshow controls">
         <button type="button" onClick={showPreviousSlide} aria-label="Show previous photo"><ChevronLeft size={17}/></button>
         <div className="hero-slide-indicators">{heroSlides.map((slide, index) => <button type="button" key={slide.src} className={index === activeSlide ? 'is-active' : ''} onClick={() => setActiveSlide(index)} aria-label={`Show photo ${index + 1}: ${slide.label}`} aria-pressed={index === activeSlide}/>)}</div>
-        <span className="hero-slide-count">{String(activeSlide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}</span>
         <button type="button" onClick={showNextSlide} aria-label="Show next photo"><ChevronRight size={17}/></button>
       </div>
     </section>
@@ -69,9 +58,9 @@ export default function Home() {
 
     <section className="intro-section section-pad">
       <div className="container intro-grid">
-        <div className="intro-label"><span className="eyebrow">WELCOME TO OUR NURSERY</span><span className="vertical-line"></span><span className="muted-small">Growing good things</span></div>
-        <div className="intro-copy"><span className="nursery-native-name">{business.nativeName}</span><h2>Every green corner<br/>starts with <em>one plant.</em></h2><p>Whether you're refreshing a room, creating a backyard garden or planning a larger plantation, discover plants that help your space feel more alive.</p><Link className="text-link" to="/about">Get to know us <ArrowUpRight size={17}/></Link></div>
-        <div className="intro-image-wrap"><img src={assetUrl("/images/nursery-home-feature.png")} alt="Rows of plants and nursery growing areas at Sri Satyadeva Nursery" loading="lazy"/><div className="image-caption"><Leaf size={17}/><span>Make room for green.</span></div></div>
+        <div className="intro-heading"><span className="eyebrow welcome-highlight">WELCOME TO OUR NURSERY</span></div>
+        <div className="intro-image-wrap"><img src={assetUrl("/images/welcome-nursery-aerial.png")} alt="Aerial view of Sri Satyadeva Nursery entrance and growing areas" loading="lazy"/><div className="image-caption"><Leaf size={17}/><span>Make room for green.</span></div></div>
+        <div className="intro-copy"><span className="nursery-native-name">{business.nativeName}</span><h2>A Beautiful Green World<br/><em>Spread Across 150 Acres</em></h2><p>Welcome to <strong>Sri Satyadeva Nursery</strong>, a leading destination for plants and greenery, spread across an impressive <strong>150 acres of land</strong>. Our nursery offers a vast natural environment dedicated to growing, nurturing, and supplying quality plants.</p><p>With 150 acres of lush greenery, we are committed to promoting nature, supporting plant lovers, and helping customers create beautiful green spaces. We believe that plants are the foundation of a healthy environment and contribute to a greener tomorrow.</p><Link className="text-link" to="/about">Get to know us <ArrowUpRight size={17}/></Link></div>
       </div>
     </section>
 
@@ -193,6 +182,5 @@ export default function Home() {
 
     <section className="service-strip section-pad"><div className="container"><div className="section-heading"><div><span className="eyebrow">MORE THAN PLANTS</span><h2>Let's grow something <em>together.</em></h2></div><Link className="text-link" to="/services">View services <ArrowUpRight size={17}/></Link></div><div className="service-mini-grid"><div><span><Sprout/></span><h3>Garden inspiration</h3><p>Explore ideas for greener everyday spaces.</p></div><div><span><Truck/></span><h3>Bulk plant enquiries</h3><p>Tell us about your quantity and project needs.</p></div><div><span><HeartHandshake/></span><h3>Personal guidance</h3><p>Contact us to discuss your plant requirements.</p></div></div></div></section>
 
-    <section className="cta-section"><div className="cta-bg"></div><div className="container cta-content"><span className="eyebrow">YOUR NEXT GREEN CHAPTER</span><h2>Have a place for<br/><em>something growing?</em></h2><p>Tell us what you have in mind. We'll help you start with a plant enquiry.</p><Link className="button button-cream" to="/order">Start a plant enquiry <MoveUpRight size={18}/></Link></div></section>
   </>
 }
